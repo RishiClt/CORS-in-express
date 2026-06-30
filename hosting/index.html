@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    
+    <input type="text" placeholder="enter the first number" id="num1">;
+    <input type="text" placeholder="enter the second number" id="num2">;
+    <button onclick="calculateSum()"> Find the sum</button>
+
+    <script>
+
+        async function calculateSum(){
+            const num1 = document.querySelector("#num1").value;
+            const num2 = document.querySelector("#num2").value;
+
+            const finalResult = await axios.post("http://localhost:3000/sum",{
+                "num1" : num1,
+                "num2" : num2
+            })
+            console.log(finalResult.data);
+            console.log("The sum of the numbers are "+finalResult.data.sum);
+        }
+
+    </script>
+
+
+</body>
+</html>
